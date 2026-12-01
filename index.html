@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Viktorina</title>
+<style>
+body {
+  background: #f0f4f5;
+  font-family: Arial;
+  text-align: center;
+  padding-top: 60px;
+}
+.box {
+  background: white;
+  width: 600px;
+  margin: auto;
+  padding: 50px 20px;
+}
+input {
+  width: 330px;
+  font-size: 20px;
+  padding: 15px;
+}
+button {
+  font-size: 20px;
+  padding: 15px;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+  <div id="quiz">
+    <h2 id="savol"></h2>
+    <input type="text" id="javob" placeholder="Javobingiz...">
+    <br>
+    <button onclick="tekshir()">Tekshir</button>
+    <p id="xabar"></p>
+    <p>Ball: <span id="ball">0</span></p>
+  </div>
+
+  <div id="natija" style="display:none">
+    <h2>Natija</h2>
+    <p>To'g'ri: <b id="togri"></b></p>
+    <p>Noto'g'ri: <b id="notogri"></b></p>
+    <button onclick="qaytadan()">Qayta boshlash</button>
+  </div>
+
+</div>
+
+<script>
+var savollar = [
+  "O'zbekiston poytaxti qaysi shahar?",
+  "Rossiya poytaxti qaysi shahar?",
+  "Fransiya poytaxti qaysi shahar?",
+  "Germaniya poytaxti qaysi shahar?",
+  "Yaponiya poytaxti qaysi shahar?",
+  "Italiya poytaxti qaysi shahar?",
+  "Qozog'iston poytaxti qaysi shahar?"
+];
+
+var javoblar = [
+  ["toshkent", "tashkent"],
+  ["moskva", "moscow"],
+  ["parij", "paris"],
+  ["berlin"],
+  ["tokio", "tokyo"],
+  ["rim", "roma"],
+  ["ostona", "astana"]
+];
+
+var n = 0;
+var togri = 0;
+var notogri = 0;
+
+function korsat() {
+  document.getElementById("savol").innerHTML = savollar[n];
+  document.getElementById("javob").value = "";
+  document.getElementById("xabar").innerHTML = "";
+}
+
+function tekshir() {
+  var yozilgan = document.getElementById("javob").value.toLowerCase().trim();
+  var bor = false;
+
+  for (var i = 0; i < javoblar[n].length; i++) {
+    if (yozilgan == javoblar[n][i]) {
+      bor = true;
+    }
+  }
+
+  if (bor) {
+    togri = togri + 1;
+    document.getElementById("xabar").innerHTML = "To'g'ri!";
+  } else {
+    notogri = notogri + 1;
+    document.getElementById("xabar").innerHTML = "Noto'g'ri. Javob: " + javoblar[n][0];
+  }
+
+  document.getElementById("ball").innerHTML = togri;
+  n = n + 1;
+
+  setTimeout(keyingi, 1200);
+}
+
+function keyingi() {
+  if (n < savollar.length) {
+    korsat();
+  } else {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("natija").style.display = "block";
+    document.getElementById("togri").innerHTML = togri;
+    document.getElementById("notogri").innerHTML = notogri;
+  }
+}
+
+function qaytadan() {
+  n = 0;
+  togri = 0;
+  notogri = 0;
+  document.getElementById("ball").innerHTML = 0;
+  document.getElementById("natija").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+  korsat();
+}
+
+korsat();
+</script>
+
+</body>
+</html>
